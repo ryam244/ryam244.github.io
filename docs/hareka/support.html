@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>サポート | Hareka</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary:        #24657e;
+      --primary-light:  #d8eaf0;
+      --surface:        #f6fafb;
+      --on-surface:     #1a2e35;
+      --muted:          #5a7a85;
+      --border:         #cde0e7;
+      --white:          #ffffff;
+      --green:          #2e6a3c;
+      --green-light:    #d4f0da;
+      --radius-card:    16px;
+      --radius-full:    999px;
+    }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--surface);
+      color: var(--on-surface);
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    /* ── ヘッダー ── */
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 18px;
+    }
+    .logo-icon {
+      width: 28px;
+      height: 28px;
+      background: var(--primary);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 14px;
+    }
+    .header-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      margin-left: 20px;
+      transition: color 0.2s;
+    }
+    .header-nav a:hover { color: var(--primary); }
+
+    /* ── ヒーロー ── */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #1a8fa3 100%);
+      color: var(--white);
+      padding: 56px 24px 48px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 4px 14px;
+      border-radius: var(--radius-full);
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .hero p {
+      font-size: 14px;
+      opacity: 0.85;
+    }
+
+    /* ── サマリーカード ── */
+    .summary-grid {
+      max-width: 760px;
+      margin: -28px auto 0;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      position: relative;
+      z-index: 10;
+    }
+    .summary-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px 14px;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(36,101,126,0.08);
+    }
+    .summary-icon {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+    .summary-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .summary-desc {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ── コンテンツ ── */
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    /* 更新日バー */
+    .updated-bar {
+      background: var(--primary-light);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 var(--radius-card) var(--radius-card) 0;
+      padding: 10px 18px;
+      font-size: 13px;
+      color: var(--primary);
+      font-weight: 500;
+      margin-bottom: 40px;
+    }
+
+    /* セクション */
+    section {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 28px 32px;
+      margin-bottom: 20px;
+    }
+    section h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    section h2 .num {
+      background: var(--primary);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 700;
+      width: 22px;
+      height: 22px;
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    section p {
+      color: var(--on-surface);
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+    section p:last-child { margin-bottom: 0; }
+    section ul {
+      padding-left: 20px;
+      margin-top: 8px;
+    }
+    section ul li {
+      font-size: 14px;
+      color: var(--on-surface);
+      margin-bottom: 6px;
+    }
+
+    /* FAQ */
+    .faq-q {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 18px 0 6px;
+    }
+    .faq-q:first-of-type { margin-top: 0; }
+
+    /* ハイライトボックス */
+    .highlight-box {
+      background: var(--primary-light);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-top: 12px;
+      font-size: 14px;
+      color: var(--primary);
+      font-weight: 500;
+    }
+    .highlight-box.green {
+      background: var(--green-light);
+      color: var(--green);
+    }
+
+    /* ── フッター ── */
+    footer {
+      background: var(--on-surface);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 13px;
+    }
+    footer .footer-links {
+      margin-bottom: 14px;
+    }
+    footer .footer-links a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      margin: 0 12px;
+      font-size: 13px;
+      transition: color 0.2s;
+    }
+    footer .footer-links a:hover { color: var(--white); }
+    footer .app-name {
+      color: var(--white);
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1          { font-size: 22px; }
+      .summary-grid     { grid-template-columns: 1fr; }
+      section           { padding: 20px 18px; }
+      .header-nav a     { margin-left: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ヘッダー -->
+<header>
+  <div class="header-inner">
+    <a class="logo" href="index.html">
+      <div class="logo-icon">☁</div>
+      Hareka
+    </a>
+    <nav class="header-nav">
+      <a href="terms.html">利用規約</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ヒーロー -->
+<div class="hero">
+  <div class="hero-badge">SUPPORT</div>
+  <h1>サポート</h1>
+  <p>ハレカの使い方やお困りごとの解決をお手伝いします</p>
+</div>
+
+<!-- サマリーカード -->
+<div class="summary-grid">
+  <div class="summary-card">
+    <div class="summary-icon">📱</div>
+    <div class="summary-title">端末内に保存</div>
+    <div class="summary-desc">記録はあなたの端末の中だけに保存されます</div>
+  </div>
+  <div class="summary-card">
+    <div class="summary-icon">💎</div>
+    <div class="summary-title">Hareka Premium</div>
+    <div class="summary-desc">任意のサブスクリプション。いつでも解約できます</div>
+  </div>
+  <div class="summary-card">
+    <div class="summary-icon">✉️</div>
+    <div class="summary-title">お問い合わせ</div>
+    <div class="summary-desc">メールでお気軽にご連絡ください</div>
+  </div>
+</div>
+
+<!-- メインコンテンツ -->
+<main>
+
+  <div class="updated-bar">最終更新日：2026年12月20日</div>
+
+  <section>
+    <h2><span class="num">1</span>ハレカについて</h2>
+    <p>ハレカ - 心の天気で気分記録は、気分を天気に例えて記録するセルフケア日記アプリです。晴れの日も雨の日も、あなたの心の天気をそっと記録し、変化に気づくきっかけをお届けします。</p>
+    <p>運営者：合同会社me</p>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span>よくある質問：データについて</h2>
+    <p class="faq-q">Q. 記録したデータはどこに保存されますか？</p>
+    <p>データはお使いの端末内に保存されます。開発者がデータを収集することはなく、当社のサーバーへ送信されることもありません。詳しくは<a href="privacy.html" style="color: var(--primary);">プライバシーポリシー</a>をご覧ください。</p>
+    <p class="faq-q">Q. 機種変更をするとき、データを引き継げますか？</p>
+    <p>データは端末内に保存されているため、引き継ぎには端末のバックアップをご利用ください。iPhoneのバックアップ（iCloudまたはコンピュータへのバックアップ）を作成し、新しい端末で復元することで、これまでの記録を引き継げます。</p>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span>よくある質問：通知について</h2>
+    <p class="faq-q">Q. 通知が届きません</p>
+    <p>以下をご確認ください。</p>
+    <ul>
+      <li>iOSの「設定」アプリ →「通知」→「Hareka」で、通知が許可されているか</li>
+      <li>集中モード（おやすみモード等）がオンになっていないか</li>
+      <li>アプリ内の通知設定がオンになっているか</li>
+    </ul>
+    <p>それでも届かない場合は、端末の再起動をお試しください。</p>
+  </section>
+
+  <section>
+    <h2><span class="num">4</span>Hareka Premium について</h2>
+    <p>Hareka Premiumは、任意でご利用いただけるサブスクリプションです。AIインサイトやお気に入りケアなどの機能が対象となります。</p>
+    <ul>
+      <li><strong>月額プラン：</strong>¥480／月</li>
+      <li><strong>年額プラン：</strong>¥3,800／年</li>
+    </ul>
+    <p class="faq-q">Q. 購入方法を教えてください</p>
+    <p>アプリ内のPremium案内画面からお申し込みいただけます。決済はすべてApple App Storeを通じて行われます。</p>
+    <p class="faq-q">Q. 購入したPremiumが反映されません</p>
+    <p>アプリ内のPremium案内画面にある「購入を復元」から、購入情報の復元をお試しください。復元には、購入時と同じAppleアカウントでサインインしている必要があります。</p>
+    <p class="faq-q">Q. 解約方法を教えてください</p>
+    <p>解約はiOSの「設定」アプリからいつでも行えます。「設定」→ 一番上の自分の名前（Appleアカウント）→「サブスクリプション」→「Hareka」を選び、「サブスクリプションをキャンセルする」をタップしてください。解約後も、現在の請求期間の終了まではPremiumをご利用いただけます。</p>
+  </section>
+
+  <section>
+    <h2><span class="num">5</span>医療に関するご注意</h2>
+    <p>Harekaは医療機器ではありません。診断・治療・専門的なカウンセリングを代替するものではなく、体調に不安がある場合は医師などの専門家にご相談ください。</p>
+  </section>
+
+  <section>
+    <h2><span class="num">6</span>お問い合わせ</h2>
+    <p>このページで解決しないご質問・ご要望は、以下よりお問い合わせください。</p>
+    <div class="highlight-box">📧 お問い合わせ：<a href="mailto:contact@div-me.com" style="color: var(--primary);">contact@div-me.com</a></div>
+    <p style="margin-top: 12px; font-size: 13px; color: var(--muted);">運営者：合同会社me。通常3営業日以内にご返答いたします。</p>
+    <ul>
+      <li><a href="privacy.html" style="color: var(--primary);">プライバシーポリシー</a></li>
+      <li><a href="terms.html" style="color: var(--primary);">利用規約</a></li>
+    </ul>
+  </section>
+
+</main>
+
+<!-- フッター -->
+<footer>
+  <div class="footer-links">
+    <a href="terms.html">利用規約</a>
+    <a href="privacy.html">プライバシーポリシー</a>
+    <a href="support.html">サポート</a>
+  </div>
+  <span class="app-name">Hareka</span>
+  <p>あなたの心に、晴れ間を届ける。</p>
+  <p style="margin-top: 10px;">© 2025 Hareka. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
